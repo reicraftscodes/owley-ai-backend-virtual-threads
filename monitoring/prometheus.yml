@@ -1,0 +1,9 @@
+# Where Prometheus collects metrics from. document-service runs on this computer on port 8080.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: document-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
